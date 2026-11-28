@@ -658,7 +658,7 @@ async function initScramjet() {
     // Try multiple wisp servers in order
     const transport = new (self.EpoxyTransport.default)({ wisp: "wss://anura.pro/" });
     await transport.init();
-    console.log("[WHOA] Connected to wisp: wss://anura.pro/");
+    console.log("[WHOA] Connected to wisp: wss://geometry1.gleeze.com/");
 
     // New Controller API — no file paths needed, SW handles everything
     const { Controller } = $scramjetController;
@@ -731,8 +731,7 @@ function attachFrameToPlayer(iframeEl, url) {
 initScramjet();
 
 /* ── TMDB ── */
-const API_KEY = "2e3385420ca7368fa9ce7a7e6893de3f";
-const API_BASE = "https://api.themoviedb.org/3";
+const API_BASE = "/api/tmdb";
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 const BACKDROP_BASE = "https://image.tmdb.org/t/p/original";
 
@@ -745,11 +744,9 @@ let currentMedia = null;
 const content = document.getElementById("content");
 
 async function api(path) {
-  const separator = path.includes("?") ? "&" : "?";
-
-  const response = await fetch(
-    `${API_BASE}${path}${separator}api_key=${API_KEY}`
-  );
+  // Strip leading slash for the endpoint param
+  const endpoint = path.startsWith("/") ? path.slice(1) : path;
+  const response = await fetch(`${API_BASE}?endpoint=${encodeURIComponent(endpoint)}`);
 
   if (!response.ok) {
     throw new Error(`TMDB request failed: ${response.status}`);
