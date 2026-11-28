@@ -596,6 +596,12 @@ footer {
       <option value="8">Source 8</option>
       <option value="9">Source 9</option>
       <option value="10">Source 10</option>
+      <option value="10">Source 11</option>
+      <option value="10">Source 12</option>
+      <option value="10">Source 13</option>
+      <option value="10">Source 14</option>
+      <option value="10">Source 15</option>
+      <option value="10">Source 16</option>
     </select>
   </div>
 
@@ -1089,6 +1095,24 @@ function getPlayerUrl(source) {
 
       case "10":
         return `https://framextv.xyz/embed/${currentMediaId}`;
+      
+      case "11":
+        return `https://vidfast.vc/movie/${currentMediaId}?autoPlay=true`;
+      
+      case "12":
+        return `https://vidlink.pro/movie/${currentMediaId}?autoplay=true`;
+      
+      case "13":
+        return `https://play.xpass.top/e/movie/${currentMediaId}`;
+      
+      case "14":
+        return `https://vidrock.net/embed/movie/${currentMediaId}?autoplay=true`;
+      
+      case "15":
+        return `https://vidnest.fun/movie/${currentMediaId}`;
+      
+      case "16":
+        return `https://primesrc.me/embed/movie?tmdb=${currentMediaId}`;
 
       default:
         return "";
@@ -1125,6 +1149,24 @@ function getPlayerUrl(source) {
 
     case "10":
       return `https://framextv.xyz/embed/${currentMediaId}/${currentSeason}/${currentEpisode}`;
+
+    case "11":
+        return `https://vidfast.vc/tv/${currentMediaId}/${currentSeason}/${currentEpisode}?autoPlay=true`;
+      
+    case "12":
+        return `https://vidlink.pro/tv/${currentMediaId}/${currentSeason}/${currentEpisode}?autoplay=true`;
+      
+    case "13":
+        return `https://play.xpass.top/e/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
+      
+    case "14":
+        return `https://vidrock.net/embed/tv/${currentMediaId}/${currentSeason}/${currentEpisode}?autoplay=true&nextbutton=false&episodeselector=false`;
+      
+    case "15":
+        return `https://vidnest.fun/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
+      
+    case "16":
+        return `https://primesrc.me/embed/tv?tmdb=${currentMediaId}&season=${currentSeason}&episode=${currentEpisode}`;
 
     default:
       return "";
