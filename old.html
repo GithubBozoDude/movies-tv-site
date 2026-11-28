@@ -66,6 +66,11 @@
 <script>
 (function() {
   document.addEventListener("DOMContentLoaded", () => {
+    // Skip the picker once when arriving from the other version.
+    if (sessionStorage.getItem("whoaVersionRedirect") === "1") {
+      sessionStorage.removeItem("whoaVersionRedirect");
+      return;
+    }
     const overlay = document.createElement("div");
     overlay.id = "versionOverlay";
     overlay.innerHTML = `
@@ -85,6 +90,7 @@
     document.body.appendChild(overlay);
 
     document.getElementById("pickNew").onclick = () => {
+      sessionStorage.setItem("whoaVersionRedirect", "1");
       location.replace("/index.html");
     };
 
@@ -704,7 +710,7 @@ footer {
 </div>
 
 <script>
-const API_KEY = "2e3385420ca7368fa9ce7a7e6893de3f";
+const API_KEY = "/api/tmdb";
 const API_BASE = "https://api.themoviedb.org/3";
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 const BACKDROP_BASE = "https://image.tmdb.org/t/p/original";
