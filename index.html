@@ -76,6 +76,11 @@
 (function() {
   // Show picker on load
   document.addEventListener("DOMContentLoaded", () => {
+    // Skip the picker once when arriving from the other version.
+    if (sessionStorage.getItem("whoaVersionRedirect") === "1") {
+      sessionStorage.removeItem("whoaVersionRedirect");
+      return;
+    }
     const overlay = document.createElement("div");
     overlay.id = "versionOverlay";
     overlay.innerHTML = `
@@ -99,6 +104,7 @@
     };
 
     document.getElementById("pickOld").onclick = () => {
+      sessionStorage.setItem("whoaVersionRedirect", "1");
       location.replace("/old.html");
     };
   });
