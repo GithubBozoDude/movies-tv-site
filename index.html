@@ -744,9 +744,14 @@ let currentMedia = null;
 const content = document.getElementById("content");
 
 async function api(path) {
-  // Strip leading slash for the endpoint param
-  const endpoint = path.startsWith("/") ? path.slice(1) : path;
-  const response = await fetch(`${API_BASE}?endpoint=${encodeURIComponent(endpoint)}`);
+  // Split path and existing query params
+  const [pathname, existingParams] = path.split("?");
+  const endpoint = pathname.startsWith("/") ? pathname.slice(1) : pathname;
+  
+  let url = `${API_BASE}?endpoint=${encodeURIComponent(endpoint)}`;
+  if (existingParams) url += `&${existingParams}`;
+
+  const response = await fetch(url);
 
   if (!response.ok) {
     throw new Error(`TMDB request failed: ${response.status}`);
