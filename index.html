@@ -14,6 +14,97 @@
 }
 </script>
 
+<!-- Version picker -->
+<style>
+#versionOverlay {
+  position: fixed; inset: 0; z-index: 999999;
+  background: rgba(10,5,20,0.92);
+  backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: center;
+}
+#versionBox {
+  background: #1b1029;
+  border: 1px solid #9147e8;
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 0 60px rgba(145,71,232,0.35);
+}
+#versionBox h2 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+#versionBox p {
+  color: #9b8ab0;
+  font-size: 14px;
+  margin: 0 0 32px;
+}
+.version-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #2d1b4e;
+  background: #2d1b4e;
+  color: #fff;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, background 0.2s;
+  text-align: left;
+}
+.version-btn:hover { border-color: #9147e8; background: #3d2560; }
+.version-btn strong { font-size: 15px; font-weight: 700; display: block; margin-bottom: 3px; }
+.version-btn span { font-size: 12px; color: #9b8ab0; }
+.version-btn.new { background: #9147e8; border-color: #9147e8; }
+.version-btn.new:hover { background: #7c3bcc; border-color: #7c3bcc; }
+.version-btn.new span { color: rgba(255,255,255,0.7); }
+.version-remember {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 20px; justify-content: center;
+  font-size: 12px; color: #9b8ab0; cursor: pointer;
+}
+.version-remember input { cursor: pointer; accent-color: #9147e8; }
+</style>
+
+<script>
+(function() {
+  // Show picker on load
+  document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.createElement("div");
+    overlay.id = "versionOverlay";
+    overlay.innerHTML = `
+      <div id="versionBox">
+        <h2>✦ Welcome to WHOA.</h2>
+        <p>Which version would you like to use?</p>
+        <button class="version-btn new" id="pickNew">
+          <strong>✨ New Version</strong>
+          <span>Scramjet proxy · Built-in ad blocking · Faster streams</span>
+        </button>
+        <button class="version-btn" id="pickOld">
+          <strong>Classic Version</strong>
+          <span>Original experience · No proxy</span>
+        </button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    document.getElementById("pickNew").onclick = () => {
+      overlay.remove();
+    };
+
+    document.getElementById("pickOld").onclick = () => {
+      location.replace("/old.html");
+    };
+  });
+})();
+</script>
+
 <!-- Scramjet — classic scripts set globals synchronously before any module runs -->
 <script src="/scramjet/scramjet.js"></script>
 <script src="/controller/controller.api.js"></script>
