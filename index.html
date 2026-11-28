@@ -658,7 +658,7 @@ async function initScramjet() {
     // Try multiple wisp servers in order
     const transport = new (self.EpoxyTransport.default)({ wisp: "wss://anura.pro/" });
     await transport.init();
-    console.log("[WHOA] Connected to wisp: wss://geometry1.gleeze.com/");
+    console.log("[WHOA] Connected to wisp: wss://anura.pro/");
 
     // New Controller API — no file paths needed, SW handles everything
     const { Controller } = $scramjetController;
