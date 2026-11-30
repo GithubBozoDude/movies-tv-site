@@ -325,6 +325,7 @@ footer {
       <option value="14">Source 14</option>
       <option value="15">Source 15</option>
       <option value="16">Source 16</option>
+      <option value="17">Source 17</option>
     </select>
   </div>
   <iframe id="fullscreenFrame" allowfullscreen
@@ -738,6 +739,7 @@ function getPlayerUrl(source) {
       case "14": return `https://vidrock.net/embed/movie/${currentMediaId}?autoplay=true`;
       case "15": return `https://vidnest.fun/movie/${currentMediaId}`;
       case "16": return `https://primesrc.me/embed/movie?tmdb=${currentMediaId}`;
+      case "17": return `https://cno.to/watch/${currentMediaId}`;
       default: return "";
     }
   }
@@ -759,6 +761,7 @@ function getPlayerUrl(source) {
     case "14": return `https://vidrock.net/embed/tv/${currentMediaId}/${currentSeason}/${currentEpisode}?autoplay=true&nextbutton=false&episodeselector=false`;
     case "15": return `https://vidnest.fun/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
     case "16": return `https://primesrc.me/embed/tv?tmdb=${currentMediaId}&season=${currentSeason}&episode=${currentEpisode}`;
+    case "17": return `https://cno.to/watch/show/${currentMediaId}/${currentSeason}/${currentEpisode}`;
     default: return "";
   }
 }
