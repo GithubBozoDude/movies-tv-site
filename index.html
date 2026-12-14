@@ -732,6 +732,8 @@ footer {
       <option value="15">Source 15</option>
       <option value="16">Source 16</option>
       <option value="17">Source 17</option>
+      <option value="18">Source 18</option>
+      <option value="19">Source 19</option>
       
     </select>
   </div>
@@ -1341,6 +1343,12 @@ function getPlayerUrl(source) {
       case "17":
         return `https://cno.to/watch/${currentMediaId}`;
 
+      case "18":
+        return `https://vaplayer.ru/embed/movie/${currentMediaId}`;
+        
+      case "19":
+        return `https://vidsrc.ru/movie/${currentMediaId}`;
+        
       default:
         return "";
     }
@@ -1397,6 +1405,12 @@ function getPlayerUrl(source) {
       
     case "17":
         return `https://cno.to/watch/show/${currentMediaId}/${currentSeason}/${currentEpisode}`;
+
+    case "18":
+        return `https://vaplayer.ru/embed/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
+
+    case "19":
+        return `https://vidsrc.ru/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
 
 
     default:
