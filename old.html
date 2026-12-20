@@ -328,6 +328,7 @@ footer {
       <option value="17">Source 17</option>
       <option value="18">Source 18</option>
       <option value="19">Source 19</option>
+      <option value="20">Source 20</option>
     </select>
   </div>
   <iframe id="fullscreenFrame" allowfullscreen
@@ -744,6 +745,7 @@ function getPlayerUrl(source) {
       case "17": return `https://cno.to/watch/${currentMediaId}`;
       case "18": return `https://vaplayer.ru/embed/movie/${currentMediaId}`;
       case "19": return `https://vidsrc.ru/movie/${currentMediaId}`;
+      case "20": return `https://videasy.org/embed?type=movie&id=${currentMediaId}&color=9147e8&overlay=true&autoplay=true&muted=false&loop=false`;
       default: return "";
     }
   }
@@ -768,6 +770,7 @@ function getPlayerUrl(source) {
     case "17": return `https://cno.to/watch/show/${currentMediaId}/${currentSeason}/${currentEpisode}`;
     case "18": return `https://vaplayer.ru/embed/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
     case "19": return `https://vidsrc.ru/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
+    case "20": return `https://videasy.org/embed?type=tv&id=66732&color=9147e8&s=${currentSeason}&e=${currentEpisode}&overlay=true&autoplay=true&muted=false&loop=false&nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true`;
     default: return "";
   }
 }
