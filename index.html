@@ -734,7 +734,10 @@ footer {
       <option value="17">Source 17</option>
       <option value="18">Source 18</option>
       <option value="19">Source 19</option>
-      <option value="19">Source 20</option>
+      <option value="20">Source 20</option>
+      <option value="21">Source 21</option>
+      <option value="22">Source 22</option>
+      <option value="23">Source 23</option>
       
     </select>
   </div>
@@ -1352,6 +1355,15 @@ function getPlayerUrl(source) {
 
       case "20":
         return `https://videasy.org/embed?type=movie&id=${currentMediaId}&color=9147e8&overlay=true&autoplay=true&muted=false&loop=false`;
+
+      case "21":
+        return `https://vidqueen.st/embed/movie/${currentMediaId}?showNextEpisode=true`;
+
+      case "22":
+        return `https://flystream.net/movie/${currentMediaId}`;
+
+      case "23":
+        return `https://cinelite.st/watch/${currentMediaId}`;
         
       default:
         return "";
@@ -1418,6 +1430,15 @@ function getPlayerUrl(source) {
 
     case "20":
         return `https://videasy.org/embed?type=tv&id=66732&color=9147e8&s=${currentSeason}&e=${currentEpisode}&overlay=true&autoplay=true&muted=false&loop=false&nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true`;
+
+    case "21":
+        return `https://vidqueen.st/embed/tv/${currentMediaId}/${currentSeason}/${currentEpisode}`;
+
+    case "22":
+        return `https://flystream.net/tv/${currentMediaId}`;
+
+    case "23":
+        return `https://cinelite.st/watch${currentMediaId}/${currentSeason}/${currentEpisode}`;
 
 
     default:
